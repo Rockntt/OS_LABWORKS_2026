@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ЛР3 — сборка и запуск",
+            "type": "process",
+            "command": "sh",
+            "args": [
+                "-c",
+                "make && printf '%s\\n' \"$1\" | ./server",
+                "lab3",
+                "${input:inputFile}"
+            ],
+            "windows": {
+                "command": "wsl.exe",
+                "args": [
+                    "--exec",
+                    "sh",
+                    "-c",
+                    "make && printf '%s\\n' \"$1\" | ./server",
+                    "lab3",
+                    "${input:inputFile}"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "inputFile",
+            "type": "promptString",
+            "description": "Имя входного файла относительно папки Lab3",
+            "default": "input.txt"
+        }
+    ]
+}
